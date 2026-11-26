@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Academic Hub</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#17243b;--muted:#718096;--line:#e5ebf3;--blue:#315efb;--teal:#17a89b;--nav:#101d35;--shadow:0 12px 32px #20335412}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:650}button.secondary{background:#edf2ff;color:#3154ce}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#fff0f0;color:#c13c3c}
+.app{display:flex;min-height:100vh}.sidebar{width:248px;background:var(--nav);color:#dbe5f5;padding:25px 16px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}.brand{font-size:19px;font-weight:800;letter-spacing:-.5px;padding:4px 12px 28px;color:#fff}.brand span{color:#73d7cd}.navlabel{font-size:10px;color:#7f91ad;text-transform:uppercase;letter-spacing:1.5px;padding:12px}.nav button{display:flex;width:100%;gap:12px;align-items:center;background:transparent;color:#b8c6dc;text-align:left;margin:3px 0;padding:12px;border-radius:10px;font-weight:550}.nav button.active,.nav button:hover{background:#233653;color:#fff}.nav .ico{width:20px;text-align:center}.sidefoot{margin-top:auto;padding:15px 12px;color:#8293ad;font-size:12px;border-top:1px solid #ffffff16}
+main{margin-left:248px;width:calc(100% - 248px);padding:30px 36px 60px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.topright{display:flex;align-items:center;gap:12px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#e0e9ff;color:#3154ce;font-weight:800}
+h1{font-size:27px;letter-spacing:-.8px;margin:0 0 5px}h2{font-size:18px;margin:0 0 16px}h3{font-size:15px;margin:0 0 12px}.sub{color:var(--muted);margin:0 0 24px}.page{display:none}.page.active{display:block}
+.grid{display:grid;gap:18px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}.stat{display:flex;justify-content:space-between;align-items:flex-start}.stat .num{font-size:28px;font-weight:800;letter-spacing:-1px}.stat .label{color:var(--muted);font-size:13px}.badge{background:#eaf8f5;color:#138477;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:700}.dashgrid{grid-template-columns:1.25fr .75fr}.quick{grid-template-columns:repeat(3,1fr)}.quick button{width:100%;height:105px;background:#f7f9ff;color:var(--ink);border:1px solid var(--line);text-align:left;padding:16px}.quick button b{display:block;margin:9px 0 3px}.quick button small{color:var(--muted);font-weight:400}.activity{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.activity:last-child{border:0}
+.two{grid-template-columns: minmax(0,1fr) minmax(320px,.9fr);align-items:start}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#56657b;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid #dfe6ef;border-radius:9px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7892ff;box-shadow:0 0 0 3px #315efb15}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.theme{height:92px;border:2px solid transparent;border-radius:11px;padding:8px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;font-weight:700}.theme.selected{border-color:#17243b;outline:2px solid #fff}.theme i{font-style:normal;font-size:20px}
+.previewwrap{background:#e9eef6;padding:18px;border-radius:14px;position:sticky;top:18px}.previewlabel{font-size:11px;color:#718096;text-transform:uppercase;letter-spacing:1px;margin:0 0 10px}.paper{background:#fff;aspect-ratio:210/297;width:100%;max-width:420px;margin:auto;padding:35px 28px;box-shadow:0 8px 25px #17243b22;position:relative;overflow:hidden;text-align:center;color:#1b2a42}.paper .p-top{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#61718a}.paper .p-logo{width:54px;height:54px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;margin:22px auto 18px;font-size:24px}.paper h2{font-size:19px;line-height:1.25;margin:18px 0}.paper .p-rule{height:3px;width:55px;margin:15px auto;background:var(--blue)}.paper .p-title{font-size:14px;font-weight:800;margin:26px 0}.paper .p-meta{font-size:10px;text-align:left;line-height:2.05;margin:28px 5px}.paper .p-bottom{position:absolute;bottom:22px;left:15px;right:15px;font-size:9px;color:#758197}.paper.theme-dark{background:#15243b;color:#f3f6ff}.paper.theme-dark .p-top,.paper.theme-dark .p-bottom{color:#c0cde1}.paper.theme-green{background:#f1f7ef;color:#214d3c}.paper.theme-purple{background:#f4f0ff;color:#45326f}.paper.theme-minimal{background:#fff;color:#202b3d}.paper.theme-blue{background:#eef4ff;color:#183a75}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}.muted{color:var(--muted)}.progress{height:8px;background:#edf1f6;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);border-radius:20px}.result{background:#f2f7ff;border-radius:12px;padding:16px;margin-top:15px}.result strong{font-size:26px}.hidden{display:none!important}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #d5deea;border-radius:12px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.previewwrap{position:static}.themes{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.sidebar{width:68px;padding:18px 7px}.brand{font-size:0;padding:5px 10px 25px}.brand:first-letter{font-size:22px}.navlabel,.nav button .txt,.sidefoot{display:none}.nav button{justify-content:center;padding:13px}.nav .ico{font-size:18px}main{margin-left:68px;width:calc(100% - 68px);padding:22px 14px}.topbar{align-items:flex-start}.stats{gap:10px}.card{padding:15px}.dashgrid,.quick{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.themes{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
+@media print{body{background:#fff}.sidebar,.topbar,.no-print,.previewlabel{display:none!important}main{margin:0;padding:0;width:100%}.page{display:none!important}#assignment.page.active,#lab.page.active{display:block!important}.page .card:first-child{display:none}.previewwrap{padding:0;background:#fff}.paper{box-shadow:none;max-width:none;width:210mm;height:297mm;aspect-ratio:auto;padding:35mm 25mm}.paper .p-bottom{bottom:18mm}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">Student <span>Hub</span></div>
+ <div class="navlabel">Workspace</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="txt">Dashboard</span></button>
+  <button data-page="assignment"><span class="ico">▤</span><span class="txt">Assignment Covers</span></button>
+  <button data-page="lab"><span class="ico">⚗</span><span class="txt">Lab Report Covers</span></button>
+  <button data-page="calculator"><span class="ico">∑</span><span class="txt">CT Calculator</span></button>
+  <button data-page="profile"><span class="ico">◎</span><span class="txt">Student Profile</span></button>
+  <button data-page="library"><span class="ico">▣</span><span class="txt">Document Library</span></button>
+  <button data-page="vault"><span class="ico">🔐</span><span class="txt">Private Cloud Vault</span></button>
+ </nav>
+ <div class="sidefoot">Your academic workspace<br>Version 1.0 · Local demo</div>
+</aside>
+<main>
+ <header class="topbar"><div><div class="crumb">Student Academic Hub / <span id="crumb">Dashboard</span></div></div><div class="topright"><button class="ghost" id="themeToggle">◐ Theme</button><div class="avatar" id="avatar">S</div></div></header>
+
+<section class="page active" id="dashboard">
+ <h1>Good to see you, <span id="welcomeName">Student</span>.</h1><p class="sub">Your academic workspace, all in one place.</p>
+ <div class="grid stats">
+  <div class="card"><div class="stat"><div><div class="label">Saved documents</div><div class="num" id="docCount">0</div></div><span class="badge">Library</span></div></div>
+  <div class="card"><div class="stat"><div><div class="label">Courses tracked</div><div class="num" id="courseCount">0</div></div><span class="badge">CT records</span></div></div>
+  <div class="card"><div class="stat"><div><div class="label">Profile completion</div><div class="num" id="profilePct">0%</div></div><span class="badge">Profile</span></div></div>
+  <div class="card"><div class="stat"><div><div class="label">Cover themes</div><div class="num">20+</div></div><span class="badge">Design studio</span></div></div>
+ </div>
+ <div class="grid dashgrid">
+  <div class="card"><h2>Quick access</h2><div class="grid quick">
+   <button onclick="showPage('assignment')"><span>▤</span><b>Assignment cover</b><small>Create a polished cover</small></button>
+   <button onclick="showPage('lab')"><span>⚗</span><b>Lab report cover</b><small>Scientific report templates</small></button>
+   <button onclick="showPage('calculator')"><span>∑</span><b>CT calculator</b><small>Calculate assessment marks</small></button>
+  </div></div>
+  <div class="card"><h2>Recent activity</h2><div id="recentActivity"><div class="empty">Your recent activity will appear here.</div></div></div>
+ </div>
+ <div class="card" style="margin-top:18px"><h2>Getting started</h2><p class="muted">Add your academic details in Student Profile, then create your first cover page or save a course's CT marks. Your entries are stored in this browser on this device.</p><button onclick="showPage('profile')">Set up my profile →</button></div>
+</section>
+
+<section class="page" id="assignment">
+ <h1>Assignment Cover Studio</h1><p class="sub">Choose a theme, enter your details and preview your A4 cover page live.</p>
+ <div class="grid two">
+  <div class="card">
+   <h2>01 · Choose a design</h2><div class="themes" id="themes"></div>
+   <h2 style="margin-top:24px">02 · Assignment details</h2>
+   <div class="formgrid" id="assignmentForm">
+    <div class="field full"><label>Assignment title</label><input data-key="assignmentTitle" placeholder="e.g. Introduction to Genetic Engineering"></div>
+    <div class="field"><label>Course title</label><input data-key="courseTitle" placeholder="Course name"></div><div class="field"><label>Course code</label><input data-key="courseCode" placeholder="e.g. GEB 2201"></div>
+    <div class="field"><label>Submitted to</label><input data-key="teacher" placeholder="Teacher's name"></div><div class="field"><label>Teacher designation</label><input data-key="designation" placeholder="Assistant Professor"></div>
+    <div class="field"><label>Student name</label><input data-key="studentName" placeholder="Your full name"></div><div class="field"><label>Student ID</label><input data-key="studentId" placeholder="Student ID"></div>
+    <div class="field"><label>Registration number</label><input data-key="reg" placeholder="Registration number"></div><div class="field"><label>Session / Batch</label><input data-key="session" placeholder="2024–25"></div>
+    <div class="field"><label>Department</label><input data-key="department" placeholder="Department"></div><div class="field"><label>Semester</label><input data-key="semester" placeholder="Year 2, Semester 2"></div>
+    <div class="field full"><label>University</label><input data-key="university" placeholder="University name"></div>
+    <div class="field"><label>Submission date</label><input data-key="submissionDate" type="date"></div><div class="field"><label>Upload university logo (optional)</label><input id="logoUpload" type="file" accept="image/*"></div>
+   </div>
+   <div class="actions"><button onclick="saveCover('Assignment')">Save to library</button><button class="secondary" onclick="printCover()">Print / Save PDF</button><button class="ghost" onclick="downloadCoverPNG()">Download PNG</button></div>
+  </div>
+  <div class="previewwrap"><p class="previewlabel">Live A4 preview</p><div class="paper theme-blue" id="assignmentPreview"><div class="p-top" id="pUniversity">UNIVERSITY NAME</div><div class="p-logo" id="pLogo">✦</div><h2 id="pDepartment">DEPARTMENT</h2><div class="p-rule"></div><div class="p-title" id="pTitle">ASSIGNMENT TITLE</div><div class="p-meta"><b>Course:</b> <span id="pCourse">Course title</span><br><b>Course Code:</b> <span id="pCode">—</span><br><b>Submitted To:</b> <span id="pTeacher">—</span><br><b>Designation:</b> <span id="pDesignation">—</span><br><br><b>Submitted By:</b> <span id="pStudent">Student name</span><br><b>Student ID:</b> <span id="pId">—</span><br><b>Registration:</b> <span id="pReg">—</span><br><b>Session:</b> <span id="pSession">—</span><br><b>Semester:</b> <span id="pSemester">—</span><br><b>Submission Date:</b> <span id="pDate">—</span></div><div class="p-bottom" id="pFooter">DEPARTMENT · UNIVERSITY</div></div></div>
+ </div>
+</section>
+
+<section class="page" id="lab">
+ <h1>Laboratory Report Cover</h1><p class="sub">A dedicated cover layout for practical and scientific reports.</p>
+ <div class="grid two">
+  <div class="card"><h2>Experiment information</h2><div class="formgrid" id="labForm">
+   <div class="field full"><label>Experiment title</label><input data-key="expTitle" placeholder="e.g. Agarose Gel Electrophoresis"></div>
+   <div class="field"><label>Experiment number</label><input data-key="expNo" placeholder="Experiment 03"></div><div class="field"><label>Laboratory / subject</label><select data-key="labSubject"><option>Biotechnology Laboratory</option><option>Molecular Biology Laboratory</option><option>Genetics Laboratory</option><option>Microbiology Laboratory</option><option>Biochemistry Laboratory</option><option>Plant Tissue Culture Laboratory</option><option>Immunology Laboratory</option><option>Chemistry Laboratory</option><option>Physics Laboratory</option><option>General Science Laboratory</option></select></div>
+   <div class="field"><label>Course code</label><input data-key="labCode" placeholder="GEB 2202"></div><div class="field"><label>Course name</label><input data-key="labCourse" placeholder="Laboratory course"></div>
+   <div class="field"><label>Date of experiment</label><input data-key="expDate" type="date"></div><div class="field"><label>Date of submission</label><input data-key="labSubmitDate" type="date"></div>
+   <div class="field"><label>Submitted to</label><input data-key="labTeacher" placeholder="Teacher's name"></div><div class="field"><label>Submitted by</label><input data-key="labStudent" placeholder="Student's name"></div>
+   <div class="field"><label>Student ID</label><input data-key="labId" placeholder="Student ID"></div><div class="field"><label>Group number</label><input data-key="groupNo" placeholder="Group"></div>
+   <div class="field"><label>Lab partner (optional)</label><input data-key="partner" placeholder="Lab partner"></div><div class="field"><label>Department</label><input data-key="labDept" placeholder="Department"></div>
+   <div class="field full"><label>University</label><input data-key="labUni" placeholder="University name"></div>
+  </div><div class="actions"><button onclick="saveCover('Lab Report')">Save to library</button><button class="secondary" onclick="printCover()">Print / Save PDF</button></div></div>
+  <div class="previewwrap"><p class="previewlabel">Lab report preview</p><div class="paper theme-green" id="labPreview"><div class="p-top" id="lUni">UNIVERSITY NAME</div><div class="p-logo">⚗</div><h2 id="lDept">DEPARTMENT</h2><div class="p-rule"></div><div class="p-title" id="lExp">LABORATORY REPORT</div><div class="p-meta"><b>Experiment:</b> <span id="lNo">—</span><br><b>Laboratory:</b> <span id="lSubject">Biotechnology Laboratory</span><br><b>Course:</b> <span id="lCourse">—</span><br><b>Course Code:</b> <span id="lCode">—</span><br><b>Date of Experiment:</b> <span id="lDate">—</span><br><br><b>Submitted To:</b> <span id="lTeacher">—</span><br><b>Submitted By:</b> <span id="lStudent">—</span><br><b>Student ID:</b> <span id="lId">—</span><br><b>Group:</b> <span id="lGroup">—</span><br><b>Lab Partner:</b> <span id="lPartner">—</span><br><b>Submission Date:</b> <span id="lSubmit">—</span></div><div class="p-bottom" id="lFooter">DEPARTMENT · UNIVERSITY</div></div></div>
+ </div>
+</section>
+
+<section class="page" id="calculator">
+ <h1>CT Marks Calculator</h1><p class="sub">Configure your institution's assessment rules. The calculator does not assume a universal grading policy.</p>
+ <div class="grid two">
+  <div class="card"><h2>Course & marks</h2><div class="formgrid">
+   <div class="field full"><label>Course name</label><input id="ctCourse" placeholder="Course title"></div><div class="field"><label>Course code</label><input id="ctCode" placeholder="Course code"></div><div class="field"><label>Semester</label><input id="ctSemester" placeholder="e.g. Year 2 Semester 2"></div>
+   <div class="field"><label>CT 1</label><input id="ct1" type="number" min="0" step=".01" placeholder="0"></div><div class="field"><label>CT 2</label><input id="ct2" type="number" min="0" step=".01" placeholder="0"></div>
+   <div class="field"><label>CT 3</label><input id="ct3" type="number" min="0" step=".01" placeholder="0"></div><div class="field"><label>CT 4</label><input id="ct4" type="number" min="0" step=".01" placeholder="0"></div>
+   <div class="field"><label>CT selection rule</label><select id="ctRule"><option value="all">Average all entered CTs</option><option value="best2">Best 2 CTs</option><option value="best3">Best 3 CTs</option><option value="best1">Best 1 CT</option></select></div>
+   <div class="field"><label>Each CT maximum mark</label><input id="ctMax" type="number" min="1" value="20"></div>
+   <div class="field"><label>CT contribution maximum</label><input id="ctWeight" type="number" min="0" value="20"></div>
+   <div class="field"><label>Assignment marks earned</label><input id="assignMark" type="number" min="0" value="0"></div><div class="field"><label>Assignment maximum</label><input id="assignMax" type="number" min="0" value="10"></div>
+   <div class="field"><label>Attendance marks earned</label><input id="attMark" type="number" min="0" value="0"></div><div class="field"><label>Attendance maximum</label><input id="attMax" type="number" min="0" value="5"></div>
+   <div class="field"><label>Other marks earned</label><input id="otherMark" type="number" min="0" value="0"></div><div class="field"><label>Other maximum</label><input id="otherMax" type="number" min="0" value="0"></div>
+  </div><div class="actions"><button onclick="calculateCT()">Calculate marks</button><button class="secondary" onclick="saveCT()">Save course result</button><button class="ghost" onclick="resetCT()">Reset</button></div></div>
+  <div class="card"><h2>Assessment summary</h2><div id="ctOutput" class="empty">Enter your marks and select Calculate marks to see your result.</div><div id="ctHistory" style="margin-top:18px"></div></div>
+ </div>
+</section>
+
+<section class="page" id="profile">
+ <h1>Student Profile</h1><p class="sub">Keep your academic identity and achievements organized.</p>
+ <div class="grid two">
+  <div class="card"><h2>Personal & academic details</h2><div class="formgrid" id="profileForm">
+   <div class="field full"><label>Full name</label><input data-key="name" placeholder="Your full name"></div>
+   <div class="field"><label>Student ID</label><input data-key="id" placeholder="Student ID"></div><div class="field"><label>Registration number</label><input data-key="registration" placeholder="Registration number"></div>
+   <div class="field full"><label>University</label><input data-key="university" placeholder="University name"></div><div class="field full"><label>Department</label><input data-key="department" placeholder="Department"></div>
+   <div class="field"><label>Session</label><input data-key="session" placeholder="2024–25"></div><div class="field"><label>Batch</label><input data-key="batch" placeholder="Batch"></div>
+   <div class="field"><label>Current year</label><input data-key="year" placeholder="Year 2"></div><div class="field"><label>Current semester</label><input data-key="currentSemester" placeholder="Semester 2"></div>
+   <div class="field"><label>Current CGPA</label><input data-key="cgpa" type="number" min="0" max="4" step=".01" placeholder="0.00"></div><div class="field"><label>Academic interests</label><input data-key="interests" placeholder="Genetics, biotechnology..."></div>
+   <div class="field full"><label>Short introduction</label><textarea data-key="intro" rows="3" placeholder="Write a short academic introduction"></textarea></div>
+   <div class="field full"><label>Career objectives</label><textarea data-key="goals" rows="3" placeholder="Your academic and career goals"></textarea></div>
+  </div><div class="actions"><button onclick="saveProfile()">Save profile</button></div></div>
+  <div class="card"><h2>Academic portfolio</h2><div id="profileSummary" class="empty">Complete your profile to see your academic summary.</div><h3 style="margin-top:20px">Add an achievement</h3><div class="field"><label>Achievement / certificate / research</label><input id="achievement" placeholder="e.g. Research project or scholarship"></div><div class="actions"><button class="secondary" onclick="addAchievement()">Add achievement</button></div><div id="achievementList" style="margin-top:15px"></div></div>
+ </div>
+</section>
+
+<section class="page" id="library">
+ <h1>Document Library</h1><p class="sub">Your saved cover pages and course results, stored locally in this browser.</p>
+ <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2>Saved documents</h2><input id="librarySearch" placeholder="Search by title or category..." style="max-width:280px;padding:10px;border:1px solid var(--line);border-radius:9px"></div><div id="libraryList"></div></div>
+ <div class="card" style="margin-top:18px"><h2>Upload a document</h2><p class="muted">Choose a file to keep a local record in this browser. Files are not uploaded to a server.</p><div class="field"><input type="file" id="fileUpload" multiple></div><div class="actions"><button onclick="uploadFiles()">Add to library</button></div><div id="uploadStatus" class="muted" style="margin-top:10px"></div></div>
+</section>
+</main></div>
+
+<section class="page" id="vault">
+ <h1>Private Vault</h1>
+ <p class="sub">A private space for personal academic files, notes, certificates and documents.</p>
+ <div class="card" style="margin-bottom:18px">
+  <div style="display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap">
+   <div><div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:1px">Planned personal storage</div>
+    <div style="font-size:34px;font-weight:850;letter-spacing:-1px">1 TB <span class="badge">Target capacity</span></div>
+    <p class="muted" style="margin:4px 0 0">The 1 TB quota is a product requirement, not active cloud storage in this HTML demo.</p>
+   </div>
+   <div style="min-width:220px;flex:1;max-width:390px"><div class="progress"><span style="width:0%"></span></div><small class="muted">Cloud storage connection: Not configured</small></div>
+  </div>
+ </div>
+ <div class="grid two">
+  <div class="card">
+   <h2>Encrypt a file on this device</h2>
+   <p class="muted">Files are encrypted in your browser using AES-GCM before an encrypted copy is downloaded. Your password is not sent anywhere. Keep it safe: without it, the encrypted file cannot be recovered.</p>
+   <div class="field" style="margin:14px 0"><label>Select personal files</label><input type="file" id="vaultFiles" multiple></div>
+   <div class="field"><label>Encryption password</label><input type="password" id="vaultPassword" minlength="12" autocomplete="new-password" placeholder="Use a strong, unique password (12+ characters)"></div>
+   <div class="actions"><button onclick="encryptVaultFiles()">Encrypt & download</button></div>
+   <p id="vaultStatus" class="muted" aria-live="polite"></p>
+  </div>
+  <div class="card">
+   <h2>Decrypt an encrypted file</h2>
+   <p class="muted">Choose a file previously encrypted by this page and enter the same password to restore the original file.</p>
+   <div class="field" style="margin:14px 0"><label>Encrypted .sahenc file</label><input type="file" id="vaultEncryptedFile" accept=".sahenc,application/octet-stream"></div>
+   <div class="field"><label>Decryption password</label><input type="password" id="vaultDecryptPassword" autocomplete="current-password" placeholder="Enter the original password"></div>
+   <div class="actions"><button class="secondary" onclick="decryptVaultFile()">Decrypt & download original</button></div>
+   <p id="vaultDecryptStatus" class="muted" aria-live="polite"></p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <h2>Security & storage requirements</h2>
+  <ul class="muted" style="line-height:1.9;padding-left:20px">
+   <li><b>End-to-end encryption:</b> the intended full service must encrypt files on the student's device; the server should store ciphertext only and must never receive the password or decryption keys.</li>
+   <li><b>1 TB per student:</b> requires a real storage provider, a secure backend, account authentication, quotas, backups and ongoing storage funding.</li>
+   <li><b>This prototype:</b> encrypts/decrypts files locally and downloads the encrypted result. It does not upload files, provide cloud storage, sync devices or create accounts.</li>
+   <li><b>Before launch:</b> implement audited key management, account recovery that does not expose user keys, secure sharing, deletion controls and independent security testing.</li>
+  </ul>
+ </div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id), read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let docs=read('sah_docs',[]), courses=read('sah_courses',[]), profile=read('sah_profile',{}), achievements=read('sah_achievements',[]), currentTheme='blue',logoData='';
+const themeDefs=[['Minimal Academic','minimal','◻'],['Modern University','blue','▦'],['Professional Corporate','dark','▣'],['Scientific Research','green','⚛'],['Biotechnology','green','🧬'],['Molecular Biology','blue','⌬'],['Genetics & DNA','purple','♧'],['Microbiology','green','◉'],['Chemistry','blue','⚗'],['Physics','dark','✧'],['Mathematics','purple','∑'],['Environmental Science','green','♣'],['Medical Science','blue','✚'],['Dark Premium','dark','◆'],['Elegant Minimalist','minimal','◇'],['Gradient Modern','purple','◈'],['Geometric Design','blue','⬡'],['Botanical Green','green','❧'],['Classic University','minimal','▤'],['Creative Artistic','purple','✦']];
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=({dashboard:'Dashboard',assignment:'Assignment Covers',lab:'Lab Report Covers',calculator:'CT Calculator',profile:'Student Profile',library:'Document Library'})[id];if(id==='library')renderLibrary();if(id==='dashboard')refreshDashboard();if(id==='profile')renderProfile()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function setText(id,v,fallback='—'){ $(id).textContent=(v||'').trim()||fallback}
+$('themes').innerHTML=themeDefs.map(([name,cls,icon],i)=>`<button class="theme ${i===1?'selected':''}" data-theme="${cls}" style="background:${({blue:'linear-gradient(135deg,#193b78,#4778c9)',green:'linear-gradient(135deg,#174c3d,#58a68a)',dark:'linear-gradient(135deg,#101c31,#344763)',purple:'linear-gradient(135deg,#44316e,#9277ca)',minimal:'linear-gradient(135deg,#e7edf5,#aebed1)'})[cls]};color:${cls==='minimal'?'#24344d':'white'}"><i>${icon}</i>${name}</button>`).join('');
+document.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{document.querySelectorAll('.theme').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');currentTheme=b.dataset.theme;$('assignmentPreview').className='paper theme-'+currentTheme});
+document.querySelectorAll('#assignmentForm input[data-key]').forEach(el=>el.addEventListener('input',updateAssignment));
+function val(key){return document.querySelector(`#assignmentForm [data-key="${key}"]`)?.value||''}
+function updateAssignment(){setText('pUniversity',val('university'),'UNIVERSITY NAME');setText('pDepartment',val('department'),'DEPARTMENT');setText('pTitle',val('assignmentTitle'),'ASSIGNMENT TITLE');setText('pCourse',val('courseTitle'),'Course title');setText('pCode',val('courseCode'));setText('pTeacher',val('teacher'));setText('pDesignation',val('designation'));setText('pStudent',val('studentName'),'Student name');setText('pId',val('studentId'));setText('pReg',val('reg'));setText('pSession',val('session'));setText('pSemester',val('semester'));setText('pDate',val('submissionDate'));setText('pFooter',(val('department')+' · '+val('university')).toUpperCase(),'DEPARTMENT · UNIVERSITY')}
+$('logoUpload').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{logoData=r.result;$('pLogo').innerHTML=`<img src="${logoData}" style="width:100%;height:100%;object-fit:contain;border-radius:50%">`};r.readAsDataURL(f)};
+const labMap={expTitle:'lExp',expNo:'lNo',labSubject:'lSubject',labCode:'lCode',labCourse:'lCourse',expDate:'lDate',labTeacher:'lTeacher',labStudent:'lStudent',labId:'lId',groupNo:'lGroup',partner:'lPartner',labSubmitDate:'lSubmit',labDept:'lDept',labUni:'lUni'};
+document.querySelectorAll('#labForm [data-key]').forEach(el=>el.addEventListener('input',()=>{setText(labMap[el.dataset.key],el.value,el.tagName==='SELECT'?el.value:'—');setText('lFooter',(document.querySelector('[data-key="labDept"]').value+' · '+document.querySelector('[data-key="labUni"]').value).toUpperCase(),'DEPARTMENT · UNIVERSITY')}));
+function saveCover(type){let title=type==='Assignment'?val('assignmentTitle'):document.querySelector('[data-key="expTitle"]').value;if(!title.trim()){alert('Please enter a title first.');return}docs.unshift({id:Date.now(),type,title,created:new Date().toLocaleString(),details:type==='Assignment'?{course:val('courseTitle'),code:val('courseCode')}:{course:document.querySelector('[data-key="labCourse"]').value,code:document.querySelector('[data-key="labCode"]').value}});write('sah_docs',docs);activity('Saved '+type+': '+title);refreshDashboard();alert('Saved to your document library.')}
+function printCover(){window.print()}
+function downloadCoverPNG(){const paper=document.querySelector('.page.active .paper');if(!paper)return;const textContent=paper.innerText;const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Arial;padding:70px;text-align:center;color:#1b2a42;background:white;width:100%;height:100%;box-sizing:border-box;white-space:pre-wrap"><h2>${escapeHtml(textContent.split('\\n').slice(0,3).join(' · '))}</h2><div style="margin:55px auto;font-size:24px;font-weight:bold">${escapeHtml(textContent)}</div></div></foreignObject></svg>`;const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=794;c.height=1123;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='academic-cover.png';a.click();URL.revokeObjectURL(url)},'image/png')};img.onerror=()=>alert('PNG export is not supported for this browser preview. Use Print / Save PDF instead.');img.src=url}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calculateCT(){const ids=['ct1','ct2','ct3','ct4'],marks=ids.map(id=>$(id).value.trim()===''?null:Number($(id).value)).filter(v=>v!==null);if(!marks.length){$('ctOutput').innerHTML='<div class="empty">Enter at least one CT mark.</div>';return}const max=Number($('ctMax').value),weight=Number($('ctWeight').value);if(max<=0||marks.some(x=>x<0||x>max)){alert('Check CT marks and maximum mark.');return}let sorted=[...marks].sort((a,b)=>b-a),rule=$('ctRule').value,n=rule==='best1'?1:rule==='best2'?2:rule==='best3'?3:marks.length,chosen=rule==='all'?marks:sorted.slice(0,n),avg=chosen.reduce((a,b)=>a+b,0)/chosen.length,ctScore=avg/max*weight;const a=Number($('assignMark').value)||0,am=Number($('assignMax').value)||0,t=Number($('attMark').value)||0,tm=Number($('attMax').value)||0,o=Number($('otherMark').value)||0,om=Number($('otherMax').value)||0;if(a<0||a>am||t<0||t>tm||o<0||o>om){alert('Earned marks must be within the corresponding maximum.');return}const total=ctScore+a+t+o,totalMax=weight+am+tm+om,pct=totalMax?total/totalMax*100:0;window.lastCT={course:$('ctCourse').value,code:$('ctCode').value,semester:$('ctSemester').value,marks,chosen,avg,ctScore,total,totalMax,pct};$('ctOutput').innerHTML=`<div class="result"><div class="muted">Total continuous assessment</div><strong>${total.toFixed(2)} / ${totalMax.toFixed(2)}</strong><div class="progress" style="margin:12px 0"><span style="width:${Math.min(100,pct)}%"></span></div><b>${pct.toFixed(1)}%</b></div><p class="muted">CT average: ${avg.toFixed(2)} / ${max} · CT contribution: ${ctScore.toFixed(2)} / ${weight}</p><p class="muted">Selected CT marks: ${chosen.join(', ')}</p><p class="muted">Highest: ${Math.max(...marks)} · Lowest: ${Math.min(...marks)}</p>`}
+function saveCT(){if(!window.lastCT){calculateCT();if(!window.lastCT)return}courses.unshift({...window.lastCT,id:Date.now()});write('sah_courses',courses);renderCTHistory();refreshDashboard();activity('Saved CT result: '+(window.lastCT.course||'Untitled course'));alert('Course result saved.')}
+function renderCTHistory(){$('ctHistory').innerHTML=courses.length?'<h3>Saved course results</h3>'+courses.slice(0,8).map(c=>`<div class="activity"><span><b>${escapeHtml(c.course||'Untitled')}</b><br><small class="muted">${escapeHtml(c.code||'')} · ${escapeHtml(c.semester||'')}</small></span><b>${c.total.toFixed(1)} / ${c.totalMax.toFixed(1)}</b></div>`).join(''):'<p class="muted">No saved course results yet.</p>'}
+function resetCT(){['ctCourse','ctCode','ctSemester','ct1','ct2','ct3','ct4'].forEach(id=>$(id).value='');$('ctOutput').innerHTML='<div class="empty">Enter your marks and select Calculate marks to see your result.</div>';window.lastCT=null}
+function saveProfile(){profile={};document.querySelectorAll('#profileForm [data-key]').forEach(el=>profile[el.dataset.key]=el.value);write('sah_profile',profile);renderProfile();refreshDashboard();activity('Updated student profile');alert('Profile saved.')}
+function renderProfile(){document.querySelectorAll('#profileForm [data-key]').forEach(el=>{if(profile[el.dataset.key]!==undefined)el.value=profile[el.dataset.key]});let fields=['name','id','university','department','session','year','currentSemester'],filled=fields.filter(k=>profile[k]?.trim()).length,pct=Math.round(filled/fields.length*100);$('profileSummary').innerHTML=profile.name?`<div style="display:flex;gap:14px;align-items:center"><div class="avatar" style="width:54px;height:54px">${escapeHtml((profile.name||'S')[0].toUpperCase())}</div><div><h2 style="margin:0">${escapeHtml(profile.name)}</h2><div class="muted">${escapeHtml(profile.department||'Department not added')}</div></div></div><p class="muted">${escapeHtml(profile.university||'University not added')}</p><div class="progress"><span style="width:${pct}%"></span></div><p class="muted">${pct}% profile information completed · CGPA ${escapeHtml(profile.cgpa||'—')}</p><p>${escapeHtml(profile.intro||'Add a short introduction to your profile.')}</p>`:'Complete your profile to see your academic summary.';$('achievementList').innerHTML=achievements.map(a=>`<div class="activity">${escapeHtml(a)}</div>`).join('')||'<p class="muted">No achievements added yet.</p>';$('welcomeName').textContent=profile.name||'Student';$('avatar').textContent=(profile.name||'S')[0].toUpperCase()}
+function addAchievement(){let a=$('achievement').value.trim();if(!a)return;achievements.unshift(a);write('sah_achievements',achievements);$('achievement').value='';renderProfile()}
+function renderLibrary(){let q=($('librarySearch').value||'').toLowerCase(),list=docs.filter(d=>(d.title+' '+d.type+' '+(d.details?.course||'')).toLowerCase().includes(q));$('libraryList').innerHTML=list.length?`<table class="table"><thead><tr><th>Document</th><th>Category</th><th>Created</th><th></th></tr></thead><tbody>${list.map(d=>`<tr><td><b>${escapeHtml(d.title)}</b><br><small class="muted">${escapeHtml(d.details?.course||'')}</small></td><td>${escapeHtml(d.type)}</td><td>${escapeHtml(d.created)}</td><td><button class="danger" onclick="deleteDoc(${d.id})">Delete</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No saved documents match your search.</div>'}
+function deleteDoc(id){docs=docs.filter(d=>d.id!==id);write('sah_docs',docs);renderLibrary();refreshDashboard()}
+$('librarySearch').addEventListener('input',renderLibrary);
+function uploadFiles(){const fs=[...$('fileUpload').files];if(!fs.length){$('uploadStatus').textContent='Select one or more files first.';return}let added=fs.map(f=>({id:Date.now()+Math.random(),type:'Uploaded file',title:f.name,created:new Date().toLocaleString(),details:{course:(f.size/1024).toFixed(1)+' KB'}}));docs.unshift(...added);write('sah_docs',docs);$('uploadStatus').textContent=`Added ${fs.length} file record(s). Note: this demo stores file names only, not file contents.`;$('fileUpload').value='';refreshDashboard();renderLibrary()}
+function activity(msg){let a=read('sah_activity',[]);a.unshift({msg,time:new Date().toLocaleString()});write('sah_activity',a.slice(0,6));refreshDashboard()}
+function refreshDashboard(){docs=read('sah_docs',[]);courses=read('sah_courses',[]);$('docCount').textContent=docs.length;$('courseCount').textContent=courses.length;let f=['name','id','university','department','session','year','currentSemester'].filter(k=>profile[k]?.trim()).length;$('profilePct').textContent=Math.round(f/7*100)+'%';$('welcomeName').textContent=profile.name||'Student';$('avatar').textContent=(profile.name||'S')[0].toUpperCase();let a=read('sah_activity',[]);$('recentActivity').innerHTML=a.length?a.slice(0,5).map(x=>`<div class="activity"><span>${escapeHtml(x.msg)}</span><small class="muted">${escapeHtml(x.time)}</small></div>`).join(''):'<div class="empty">Your recent activity will appear here.</div>'}
+$('themeToggle').onclick=()=>{document.body.classList.toggle('darkmode');let d=document.body.classList.contains('darkmode');document.documentElement.style.setProperty('--bg',d?'#111b2d':'#f4f7fb');document.documentElement.style.setProperty('--panel',d?'#1b2940':'#fff');document.documentElement.style.setProperty('--ink',d?'#edf3ff':'#17243b');document.documentElement.style.setProperty('--line',d?'#30415d':'#e5ebf3');document.documentElement.style.setProperty('--muted',d?'#a4b3ca':'#718096')};
+
+// Local-only file encryption demo. No file is uploaded to a server.
+async function deriveVaultKey(password, salt) {
+ if (!window.crypto || !crypto.subtle) throw new Error('Secure Web Crypto is unavailable. Open this page on HTTPS or localhost in a modern browser.');
+ const enc = new TextEncoder();
+ const material = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+function downloadBlob(blob, filename) {
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+async function encryptVaultFiles() {
+ const files=[...$('vaultFiles').files], password=$('vaultPassword').value, status=$('vaultStatus');
+ if(!files.length){status.textContent='Choose at least one file.';return}
+ if(password.length<12){status.textContent='Use a password with at least 12 characters.';return}
+ status.textContent='Encrypting locally…';
+ try {
+  for(const file of files){
+   const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+   const key=await deriveVaultKey(password,salt),plain=await file.arrayBuffer();
+   const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain);
+   const header={format:'SAHENC1',name:file.name,type:file.type||'application/octet-stream',lastModified:file.lastModified,salt:Array.from(salt),iv:Array.from(iv)};
+   const head=new TextEncoder().encode(JSON.stringify(header)+'\n');
+   const out=new Uint8Array(head.length+cipher.byteLength);out.set(head,0);out.set(new Uint8Array(cipher),head.length);
+   downloadBlob(new Blob([out],{type:'application/octet-stream'}),file.name+'.sahenc');
+  }
+  status.textContent=`Encrypted ${files.length} file(s). Encrypted copies were downloaded to this device; nothing was uploaded.`;
+ } catch(e){status.textContent='Encryption failed: '+e.message}
+}
+async function decryptVaultFile() {
+ const file=$('vaultEncryptedFile').files[0],password=$('vaultDecryptPassword').value,status=$('vaultDecryptStatus');
+ if(!file||!password){status.textContent='Choose an encrypted file and enter its password.';return}
+ status.textContent='Decrypting locally…';
+ try {
+  const bytes=new Uint8Array(await file.arrayBuffer()),newline=bytes.indexOf(10);
+  if(newline<0)throw new Error('Invalid encrypted file format.');
+  const header=JSON.parse(new TextDecoder().decode(bytes.slice(0,newline)));
+  if(header.format!=='SAHENC1')throw new Error('This file was not created by this vault demo.');
+  const salt=new Uint8Array(header.salt),iv=new Uint8Array(header.iv),key=await deriveVaultKey(password,salt);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,bytes.slice(newline+1));
+  downloadBlob(new Blob([plain],{type:header.type||'application/octet-stream'}),header.name||'restored-file');
+  status.textContent='Decryption successful. The restored file was downloaded.';
+ } catch(e){status.textContent='Could not decrypt. Check the password and file. '+(e.name==='OperationError'?'The password may be incorrect or the file may be damaged.':e.message)}
+}
+
+profile=read('sah_profile',{});renderProfile();renderCTHistory();refreshDashboard();updateAssignment();
+</script>
+</body></html>
